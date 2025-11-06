@@ -1,0 +1,124 @@
+//problem1: 
+ALGORITHM SumOfDistinctElements(set1[], set2[], n1, n2)
+    DECLARE sum = 0
+    DECLARE i, j
+    DECLARE found
+    
+    // Check elements from set1 that are not in set2
+    FOR i = 0 TO n1 - 1 DO
+        found = FALSE
+        FOR j = 0 TO n2 - 1 DO
+            IF set1[i] == set2[j] THEN
+                found = TRUE
+                BREAK
+            END IF
+        END FOR
+        IF found == FALSE THEN
+            sum = sum + set1[i]
+        END IF
+    END FOR
+    
+    // Check elements from set2 that are not in set1
+    FOR i = 0 TO n2 - 1 DO
+        found = FALSE
+        FOR j = 0 TO n1 - 1 DO
+            IF set2[i] == set1[j] THEN
+                found = TRUE
+                BREAK
+            END IF
+        END FOR
+        IF found == FALSE THEN
+            sum = sum + set2[i]
+        END IF
+    END FOR
+    
+    RETURN sum
+END ALGORITHM
+//problem2:
+PROCEDURE DotProduct(v1[], v2[], n, ps)
+    DECLARE i
+    ps = 0
+    
+    FOR i = 0 TO n - 1 DO
+        ps = ps + (v1[i] * v2[i])
+    END FOR
+END PROCEDURE
+//Part B: Check Orthogonal Vectors Using Procedure
+ALGORITHM CheckOrthogonalVectors_Procedure()
+    DECLARE n, m
+    DECLARE ps
+    DECLARE i, j
+    
+    READ n  // number of vector pairs
+    
+    FOR i = 0 TO n - 1 DO
+        READ m  // dimension of vectors
+        
+        DECLARE v1[m], v2[m]
+        
+        // Read first vector
+        FOR j = 0 TO m - 1 DO
+            READ v1[j]
+        END FOR
+        
+        // Read second vector
+        FOR j = 0 TO m - 1 DO
+            READ v2[j]
+        END FOR
+        
+        // Call procedure to calculate dot product
+        CALL DotProduct(v1, v2, m, ps)
+        
+        // Check if orthogonal
+        IF ps == 0 THEN
+            PRINT "Vectors are orthogonal"
+        ELSE
+            PRINT "Vectors are not orthogonal"
+        END IF
+    END FOR
+END ALGORITHM
+//Part C: Dot Product Function
+FUNCTION DotProduct_Function(v1[], v2[], n) RETURNS INTEGER
+    DECLARE i
+    DECLARE ps = 0
+    
+    FOR i = 0 TO n - 1 DO
+        ps = ps + (v1[i] * v2[i])
+    END FOR
+    
+    RETURN ps
+END FUNCTION
+//Part D: Check Orthogonal Vectors Using Function
+ALGORITHM CheckOrthogonalVectors_Function()
+    DECLARE n, m
+    DECLARE ps
+    DECLARE i, j
+    
+    READ n  // number of vector pairs
+    
+    FOR i = 0 TO n - 1 DO
+        READ m  // dimension of vectors
+        
+        DECLARE v1[m], v2[m]
+        
+        // Read first vector
+        FOR j = 0 TO m - 1 DO
+            READ v1[j]
+        END FOR
+        
+        // Read second vector
+        FOR j = 0 TO m - 1 DO
+            READ v2[j]
+        END FOR
+        
+        // Call function to calculate dot product
+        ps = CALL DotProduct_Function(v1, v2, m)
+        
+        // Check if orthogonal
+        IF ps == 0 THEN
+            PRINT "Vectors are orthogonal"
+        ELSE
+            PRINT "Vectors are not orthogonal"
+        END IF
+    END FOR
+END ALGORITHM
